@@ -100,6 +100,7 @@ Structure the review as:
 - Focus on intent.
 - Explicitly list contexts where the skill applies.
 - Keep it concise (a short paragraph).
+- Use a broad description if it will catch relevant triggers.
 
 ### Gotchas
 
@@ -122,11 +123,14 @@ Structure the review as:
 ### References in Skills
 
 - Put detailed reference material in `references/`.
+- Analyse the skill to consider whether relevant reference material has been omitted.
 
 Good references when building skills include:
 
 - Documentation, runbooks, style guides.
 - API specifications, schemas, configuration files.
+
+This skill bundles the full Agent Skills Specification at `references/specification.mdx`. Read it when you need the exact frontmatter field constraints (e.g. `name` ≤ 64 chars, `description` ≤ 1024 chars), the complete directory conventions, or progressive-disclosure rules that go beyond the inline guidance above.
 
 ### Assets in Skills
 
@@ -136,8 +140,8 @@ Good references when building skills include:
 ## Stray Files
 
 - The only valid file in a skill directory is SKILL.md (and editor metadata files).
-- The only valid subdirectories in a skill directory are; assets, references, scripts
-- All files in subdirectories must be referenced by SKILL.md
+- The primary subdirectories in a skill directory are: assets, references, scripts
+- All files in subdirectories should be referenced by SKILL.md
 
 ## Skill Workflows
 
@@ -145,12 +149,12 @@ Good references when building skills include:
 
 - Workflows should be explicit.
 - Individual workflows should fit one logical phase.
-  - e.g. for development this may be one of; plan, code, build, test, release, deploy, operate, monitor.
-  - e.g. for research this may be one of; scope, discover, prioritise, assess, validate, report.
+  - e.g. for development this may be one of: plan, code, build, test, release, deploy, operate, monitor.
+  - e.g. for research this may be one of: scope, discover, prioritise, assess, validate, report.
+- Analyse the overall flow to consider whether workflows for relevant phases have been omitted.
 - Inputs and outputs should be clearly stated.
   - Directory and file names should not be unnecessarily specific.
-- Workflows can suggest but not require following workflows.
-
+- Workflows can suggest, but not require, additional workflows to chain.
 
 ### Multi-step
 
@@ -169,7 +173,7 @@ Progress:
 
 ### Validation loops
 
-If validation is important, instruct the agent to validate its work. e.g.; 
+If validation is important, instruct the agent to validate its work. e.g.:
 
 ```
 ## Editing workflow
